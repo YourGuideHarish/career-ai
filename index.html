@@ -1364,6 +1364,46 @@ window.exportUsersCSV = async function() {
   console.table(rows);
 
 };
+window.showUserStats = async function(startDate, endDate) {
+
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+
+  const snapshot = await getDocs(collection(db, "users"));
+
+  let users = [];
+  let totalSessions = 0;
+
+  snapshot.forEach(doc => {
+
+    const data = doc.data();
+
+    if (!data.lastLogin) return;
+
+    const loginDate = data.lastLogin.toDate();
+
+    if (loginDate >= start && loginDate <= end) {
+
+      users.push({
+        name: data.name || "",
+        email: data.email || "",
+        sessionCount: data.sessionCount || 0,
+        lastLogin: loginDate
+      });
+
+      totalSessions += data.sessionCount || 0;
+    }
+
+  });
+
+  users.sort((a,b) => b.sessionCount - a.sessionCount);
+
+  console.log("Users:", users.length);
+  console.log("Total Sessions:", totalSessions);
+
+  console.table(users);
+
+};
 async function trackSupportEvent(eventName) {
   try {
 
