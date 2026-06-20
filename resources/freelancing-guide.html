@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancing Starter Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Inter:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f11;
+    --surface: #17171b;
+    --border: #2a2a32;
+    --accent: #7c5cfc;
+    --accent-light: #a98bff;
+    --muted: #6b6b80;
+    --text: #e8e8f0;
+    --soft: #b0b0c4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 40px 20px 80px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 36px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    color: var(--accent-light);
+  }
+
+  .hero-sub {
+    color: var(--soft);
+    font-size: 15px;
+    max-width: 500px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    background: rgba(124, 92, 252, 0.12);
+    border: 1px solid rgba(124, 92, 252, 0.25);
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  p {
+    color: var(--soft);
+    margin-bottom: 12px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* List */
+  ul.guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  ul.guide-list li {
+    display: flex;
+    gap: 10px;
+    color: var(--soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  ul.guide-list li::before {
+    content: "→";
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Platform table */
+  .platform-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .platform-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .platform-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 110px;
+  }
+
+  .platform-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .platform-tag {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .tag-beginner { background: rgba(124,252,124,0.1); color: #7ddf7d; border: 1px solid rgba(124,252,124,0.2); }
+  .tag-mid { background: rgba(252,200,92,0.1); color: #f5c84a; border: 1px solid rgba(252,200,92,0.2); }
+  .tag-all { background: rgba(124, 92, 252, 0.1); color: var(--accent-light); border: 1px solid rgba(124,92,252,0.2); }
+
+  /* Message template */
+  .msg-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 22px;
+    font-size: 13.5px;
+    color: var(--soft);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .msg-box strong {
+    color: #fff;
+  }
+
+  /* Tips box */
+  .tip-box {
+    background: rgba(124, 92, 252, 0.07);
+    border: 1px solid rgba(124, 92, 252, 0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+
+  .tip-box p {
+    font-size: 13.5px;
+    color: var(--soft);
+    margin: 0;
+  }
+
+  .tip-box p strong {
+    color: var(--accent-light);
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    background: rgba(124,92,252,0.1);
+    border: 1px solid rgba(124,92,252,0.2);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content strong {
+    display: block;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .step-content span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 0 48px;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="eyebrow">Beginner's Handbook · 2025</div>
+    <h1>Start<br><span>Freelancing</span></h1>
+    <p class="hero-sub">A no-fluff guide to land your first clients, build a portfolio from scratch, and grow steadily — even with zero experience.</p>
+  </div>
+
+
+  <!-- Section 1 — How to Start -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>How to Get Started</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Pick one skill to focus on</strong>
+          <span>Don't try to offer everything. Pick one thing you can do well right now.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Build 2–3 sample projects</strong>
+          <span>No client? No problem. Create demo work to show what you can do.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Set up one profile (Upwork or Fiverr)</strong>
+          <span>Write a clear bio, add your samples, and publish your first gig or proposal.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>Reach out to 5 people a day</strong>
+          <span>Apply to jobs, message potential clients, post on LinkedIn. Consistency beats luck.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <strong>Charge less at first — then raise rates</strong>
+          <span>Your first 2–3 clients give you reviews + experience. That's worth more than a high rate right now.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 2 — Skills -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>What Skills Are in Demand</h2>
+    </div>
+    <p>These are beginner-friendly and easy to land work in:</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">✍️</div>
+        <div class="card-title">Content Writing</div>
+        <p class="card-desc">Blogs, product descriptions, LinkedIn posts</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <div class="card-title">Graphic Design</div>
+        <p class="card-desc">Social posts, logos, thumbnails (Canva → Figma)</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <div class="card-title">Web Dev / No-Code</div>
+        <p class="card-desc">WordPress, Webflow, landing pages</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Social Media Mgmt</div>
+        <p class="card-desc">Scheduling, captions, basic strategy</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">AI Tools / Automation</div>
+        <p class="card-desc">Zapier, Make, GPT prompts, Sheets automation</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <div class="card-title">Video Editing</div>
+        <p class="card-desc">Reels, YouTube, short-form content</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 3 — Portfolio Projects -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Initial Portfolio Projects (No Client Needed)</h2>
+    </div>
+    <ul class="guide-list">
+      <li>Redesign an existing brand's social media posts (just as a concept)</li>
+      <li>Write 3 sample blog posts on a topic you know well</li>
+      <li>Build a fake landing page for a product you'd like to exist</li>
+      <li>Create a demo automation (e.g. auto-send email when a Google Sheet is updated)</li>
+      <li>Edit a royalty-free YouTube video and share the output</li>
+      <li>Do a free project for a local business, friend, or non-profit in exchange for a testimonial</li>
+    </ul>
+    <div class="tip-box">
+      <p><strong>Pro tip:</strong> Label your portfolio samples as "Concept Project" or "Personal Work" — that's completely normal and honest.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 4 — Portfolio -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>How to Create Your Portfolio</h2>
+    </div>
+    <ul class="guide-list">
+      <li>Use <strong style="color:#fff">Notion</strong> (free, fast) — create a simple page with your bio, skills, and project screenshots</li>
+      <li>Or use <strong style="color:#fff">Carrd.co</strong> — one-page websites, free plan available</li>
+      <li>Writers can use <strong style="color:#fff">Contently</strong> or <strong style="color:#fff">Muck Rack</strong> for free portfolios</li>
+      <li>Designers can share work on <strong style="color:#fff">Behance</strong> or <strong style="color:#fff">Dribbble</strong></li>
+      <li>Developers: a basic <strong style="color:#fff">GitHub profile + GitHub Pages site</strong> is enough</li>
+      <li>Add a short "About Me", what services you offer, and contact info</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 5 — Websites -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Best Websites to Find Work</h2>
+    </div>
+    <div class="platform-list">
+      <div class="platform-row">
+        <span class="platform-name">Fiverr</span>
+        <p class="platform-desc">Create a "gig" and clients come to you</p>
+        <span class="platform-tag tag-beginner">Beginner</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">Upwork</span>
+        <p class="platform-desc">Apply to posted jobs; more competitive</p>
+        <span class="platform-tag tag-mid">Intermediate</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">Toptal</span>
+        <p class="platform-desc">High-paying, but requires vetting</p>
+        <span class="platform-tag tag-mid">Advanced</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">LinkedIn</span>
+        <p class="platform-desc">DM potential clients, post your work</p>
+        <span class="platform-tag tag-all">All levels</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">Contra</span>
+        <p class="platform-desc">No commission taken — great for beginners</p>
+        <span class="platform-tag tag-beginner">Beginner</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">PeoplePerHour</span>
+        <p class="platform-desc">Popular in Europe, good for hourly work</p>
+        <span class="platform-tag tag-all">All levels</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 6 — Client Outreach -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>How to Reach Out to Clients</h2>
+    </div>
+    <p>Find businesses on Instagram, LinkedIn, or Google. Look for ones with weak social media, slow websites, or no blog — those are your leads.</p>
+
+    <p style="margin-top: 16px; margin-bottom: 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Message Template (Cold DM / Email)</p>
+    <div class="msg-box"><strong>Subject: Quick idea for [Business Name]</strong>
+
+Hi [Name],
+
+I came across your [Instagram / website] and love what you're building with [Business Name].
+
+I noticed [specific thing — e.g., "your product photos are great but the captions could drive more engagement"]. I help small businesses with [your service] and think I could make a real difference here.
+
+I'd love to offer you a <strong>free sample</strong> — no commitment needed — just to show you what I can do.
+
+Would you be open to a quick chat this week?
+
+[Your Name]
+[Portfolio link]</div>
+
+    <div class="tip-box">
+      <p><strong>Key rule:</strong> Always mention something specific about their business. Generic messages get ignored. Personalization gets replies.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 7 — Quick Tips -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Quick Tips to Grow Faster</h2>
+    </div>
+    <ul class="guide-list">
+      <li>Ask every happy client for a <strong style="color:#fff">testimonial and referral</strong> — word of mouth is powerful early on</li>
+      <li>Niche down: "Social media for restaurants" beats "Social media manager"</li>
+      <li>Post your work on LinkedIn or Twitter — clients find you over time</li>
+      <li>Always deliver on time. Reliability is your biggest advantage as a beginner</li>
+      <li>Keep a simple invoice (use <strong style="color:#fff">Wave</strong> or <strong style="color:#fff">Zoho Invoice</strong> — both free)</li>
+      <li>Raise your rates every 3–4 clients as you build credibility</li>
+    </ul>
+  </div>
+
+  <footer>
+    Freelancing Starter Guide · Made with Claude · 2025
+  </footer>
+
+</div>
+</body>
+</html>
