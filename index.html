@@ -1326,7 +1326,8 @@ import {
   increment,
   getDoc,
   collection,
-  addDoc
+  addDoc,
+  getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyBU2Z2gULJGtcEIOhZRTKht5lKrCMuDUrE",
@@ -1339,6 +1340,30 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+window.exportUsersCSV = async function() {
+
+  const snapshot = await getDocs(collection(db, "users"));
+
+  const rows = [];
+
+  snapshot.forEach(doc => {
+
+    const data = doc.data();
+
+    rows.push({
+      name: data.name || "",
+      email: data.email || "",
+      sessionCount: data.sessionCount || 0,
+      lastLogin: data.lastLogin?.toDate?.()
+        ? data.lastLogin.toDate().toISOString()
+        : ""
+    });
+
+  });
+
+  console.table(rows);
+
+};
 async function trackSupportEvent(eventName) {
   try {
 
