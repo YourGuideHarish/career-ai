@@ -77,17 +77,50 @@ if (todaysRow.Title) {
 
 // Gemini generation starts here
 
-return res.status(200).json({
+const prompt = `
+You are CareerAI.
 
-  success: true,
+Create one high-quality daily lesson.
 
-  source: "Gemini",
+Topic:
+${todaysRow.Topic}
 
-  topic: todaysRow.Topic,
+Category:
+${todaysRow.Category}
 
-  category: todaysRow.Category
+Return ONLY valid JSON.
 
-});
+{
+"title":"",
+"summary":"",
+"content":""
+}
+`;
+
+const geminiResponse = await fetch(
+`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${process.env.GEMINI_API_KEY}`,
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+contents:[
+{
+parts:[
+{
+text:prompt
+}
+]
+}
+]
+})
+}
+);
+
+const geminiData = await geminiResponse.json();
+
+return res.status(200).json(geminiData);
 
   }
 
