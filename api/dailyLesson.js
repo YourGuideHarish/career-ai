@@ -40,17 +40,42 @@ export default async function handler(req, res) {
 
     const todaysRow = data.find(r => r.Date === today);
 
-    return res.status(200).json({
+if (!todaysRow) {
 
-      success: true,
+  return res.status(404).json({
+    success: false,
+    message: "Today's row not found."
+  });
 
-      today,
+}
 
-      totalRows: data.length,
+if (todaysRow.Title) {
 
-      todaysRow
+  return res.status(200).json({
 
-    });
+    success: true,
+
+    source: "Google Sheet",
+
+    lesson: todaysRow
+
+  });
+
+}
+
+// Gemini generation starts here
+
+return res.status(200).json({
+
+  success: true,
+
+  source: "Gemini",
+
+  topic: todaysRow.Topic,
+
+  category: todaysRow.Category
+
+});
 
   }
 
