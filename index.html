@@ -1323,24 +1323,46 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 async function loadTodaysConcept() {
 
-  const today = new Date().toISOString().split("T")[0];
-const docRef = doc(db, "daily_posts", today);
+  try {
 
-  const snap = await getDoc(docRef);
+    const today = new Date().toISOString().split("T")[0];
+    const docRef = doc(db, "daily_posts", today);
 
-  if (!snap.exists()) {
-    console.log("Daily concept not found");
-    return;
+    const snap = await getDoc(docRef);
+
+    if (!snap.exists()) {
+
+      document.getElementById("daily-category").textContent = "CareerAI";
+      document.getElementById("daily-title").textContent = "Coming Soon";
+      document.getElementById("daily-summary").textContent =
+        "Today's lesson is being prepared.";
+
+      return;
+    }
+
+    const data = snap.data();
+
+    window.currentDailyContent = data.content || "";
+
+    document.getElementById("daily-category").textContent =
+      data.category || "CareerAI";
+
+    document.getElementById("daily-title").textContent =
+      data.title || "CareerAI Daily";
+
+    document.getElementById("daily-summary").textContent =
+      data.summary || "";
+
+  } catch (e) {
+
+    console.error(e);
+
+    document.getElementById("daily-category").textContent = "CareerAI";
+    document.getElementById("daily-title").textContent = "Coming Soon";
+    document.getElementById("daily-summary").textContent =
+      "Today's lesson is being prepared.";
+
   }
-
-  const data = snap.data();
-  window.currentDailyContent = data.content;
-
-  document.getElementById("daily-category").textContent = data.category;
-  document.getElementById("daily-title").textContent = data.title;
-  document.getElementById("daily-summary").textContent = data.summary;
-
-  console.log("Daily Concept:", data);
 
 }
 window.exportUsersCSV = async function() {
