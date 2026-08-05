@@ -8,12 +8,7 @@ export default async function handler(req, res) {
 
   try {
 
-    const d = new Date();
-
-const today =
-  String(d.getDate()).padStart(2, "0") + "-" +
-  String(d.getMonth() + 1).padStart(2, "0") + "-" +
-  d.getFullYear();
+    const today = new Date().toISOString().split("T")[0];
 
     const sheetURL =
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vROmN0beh5YCCEEywnT0x469m9IIdemfJumu2QSuFmyehA6fF0_B7PBd01Tj0dIxO1crNKwrWY7BHqS/pub?gid=1373726182&single=true&output=csv";
@@ -45,9 +40,16 @@ const today =
 
     console.log(data);
 
-const todaysRow = data.find(
-  r => r.Date.trim() === today.trim()
-);
+const todaysRow = data.find(row => {
+
+    const sheetDate = row.Date.trim();
+
+    return (
+        sheetDate === today ||
+        sheetDate === today.split("-").reverse().join("-")
+    );
+
+});
 
 if (!todaysRow) {
 
