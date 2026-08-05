@@ -38,14 +38,19 @@ export default async function handler(req, res) {
 
     });
 
-    const todaysRow = data.find(r => r.Date === today);
+    console.log(data);
+
+const todaysRow = data.find(
+  r => r.Date.trim() === today.trim()
+);
 
 if (!todaysRow) {
 
-  return res.status(404).json({
-    success: false,
-    message: "Today's row not found."
-  });
+ return res.status(404).json({
+  success: false,
+  today,
+  rows: data
+});
 
 }
 
