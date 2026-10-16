@@ -3,6 +3,7 @@
 <head>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="transformSheetToTabs.js"></script>
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CareerAI — Your AI-Powered Career Platform</title>
@@ -964,7 +965,7 @@ let activeTab  = C.tabs[0].id;
       right.innerHTML = '';
 
       const isLive = tool.status==='live'||tool.status==='beta';
-      const statusBadge = tool.status==='live'  ? `<span class="detail-badge badge-live">● Live</span>`
+      const statusBadge = tool.status==='live'  ? `<span class="detail-badge badge-live">�� Live</span>`
                         : tool.status==='beta'  ? `<span class="detail-badge badge-beta">Beta</span>`
                         :                         `<span class="detail-badge badge-soon">Coming Soon</span>`;
 
